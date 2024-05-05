@@ -115,7 +115,39 @@ now we need to build the image file so use the following command `docker build .
 
 ![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/83da35c6-33fa-49bb-b5a2-ca1d4a761639)
 
+now check the images by running the command `docker images` 
+
+but you might note that the image size is to large so use the new Dockerfile content and build the image using the same process mentioned above
+
+```Dockerfile
+# Create build stage based on buster image
+FROM golang:1.16-buster AS builder
+
+# Create working directory under /app
+WORKDIR /app
+
+# Copy over all go config (go.mod, go.sum etc.)
+COPY go.* ./
+
+# Install any required modules
+RUN go mod download
+# Copy over Go source code
+COPY *.go ./
+
+# Run the Go build and output binary under hello_go_http
+RUN go build -o /hello_go_http
+
+# Make sure to expose the port the HTTP server is using
+EXPOSE 8080
+
+# Run the app binary when we run the container
+ENTRYPOINT ["/hello_go_http"]
+```
+now push the new docker image to your docker hub by loging in to your docker hub from cmd with the following command `docker login`
+
 ![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/f47073d5-a207-465b-89b0-9e3db018cc8b)
+
+and run the following command to push the image using the following comnnad `docker push imagename` 
 
 ![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/e5a481e1-8bad-4955-b32d-2b501bc2407f)
 
