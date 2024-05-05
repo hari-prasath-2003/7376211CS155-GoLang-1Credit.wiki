@@ -19,5 +19,58 @@ This guide outlines the software installation required for the one-credit course
 
 By installing the necessary software, you're now prepared to delve into the exciting world of building microservices using Go and explore the concepts of DevOps!
 
+before writing any code we need to create a mod file to manage the dependency of our project so we need to run the following commands 
+
+* **`go mod init modulePath`
+** This core Go command instructs the `go` tool to create a `go.mod` file in your current directory. The `go.mod` file acts as the foundation for managing dependencies within your Go project.
+
+* **`httpserver/m/v2`:** This argument specifies the module path you're assigning to your project. In this case:
+    * `httpserver` defines the logical name for your project's module. 
+    * `/m/v2` indicates the version (v2) of your project's module. While uncommon for initial setup, it demonstrates how to version your project's module. You can typically omit the version part initially.
+
+By using `go mod init`, you establish a robust dependency management system for your Go project, ensuring it can access and utilize external libraries and tools effectively.
+
+
+after creating the mod file we will create a http server using go in built http server module and use the code provided bellow 
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+)
+
+func main() {
+	http.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "Hello, World")
+	})
+
+	http.HandleFunc("/name", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "Hari Prasath M")
+	})
+
+	http.HandleFunc("/roll", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "7376211CS155")
+	})
+
+	http.HandleFunc("/dept", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "CSE")
+	})
+
+	fmt.Printf("Server running (port=8080), route: http://localhost:8080")
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatal(err)
+	}
+}
+``` 
+
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/15cea402-353b-4d01-b656-a8959135f70f)
+
+
 ![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/216392f5-f9f6-4fec-8c8e-47382e2e5da2)
+
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/42109f50-efce-4f47-b560-c98833fc3144)
+
 
