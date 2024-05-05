@@ -117,7 +117,12 @@ now we need to build the image file so use the following command `docker build .
 
 now check the images by running the command `docker images` 
 
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/f47073d5-a207-465b-89b0-9e3db018cc8b)
+
+
 but you might note that the image size is to large so use the new Dockerfile content and build the image using the same process mentioned above
+
+
 
 ```Dockerfile
 # Create build stage based on buster image
@@ -143,9 +148,11 @@ EXPOSE 8080
 # Run the app binary when we run the container
 ENTRYPOINT ["/hello_go_http"]
 ```
-now push the new docker image to your docker hub by loging in to your docker hub from cmd with the following command `docker login`
 
-![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/f47073d5-a207-465b-89b0-9e3db018cc8b)
+
+
+
+now push the new docker image to your docker hub by loging in to your docker hub from cmd with the following command `docker login`
 
 and run the following command to push the image using the following comnnad `docker push imagename` 
 
