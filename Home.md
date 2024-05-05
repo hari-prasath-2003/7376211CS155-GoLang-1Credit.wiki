@@ -19,6 +19,8 @@ This guide outlines the software installation required for the one-credit course
 
 By installing the necessary software, you're now prepared to delve into the exciting world of building microservices using Go and explore the concepts of DevOps!
 
+## CREATING A HTTP SERVER , TESTING THE API WITH POSTMAN AND CONTANIRISING THE PROJECT USING DOCKER
+
 before writing any code we need to create a mod file to manage the dependency of our project so we need to run the following commands 
 
 * **`go mod init modulePath`
@@ -31,7 +33,9 @@ before writing any code we need to create a mod file to manage the dependency of
 By using `go mod init`, you establish a robust dependency management system for your Go project, ensuring it can access and utilize external libraries and tools effectively.
 
 
-after creating the mod file we will create a http server using go in built http server module and use the code provided bellow 
+after creating the mod file we will create a http server using go in built http server module .
+ 
+Create a file named `server.go` and use the code provided bellow 
 
 ```go
 package main
@@ -65,9 +69,11 @@ func main() {
 	}
 }
 ``` 
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/39873e8d-0ea0-4ae9-a89b-272cd4dfa909)
 
-![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/15cea402-353b-4d01-b656-a8959135f70f)
+finally its time to start our server and test if our api end point is working run the following command in the terminal `go run server.go`
 
+now the server is started we just need to check that our api is working open the `POSTMAN` and create a get request and use the following url to check if the api works `http://localhost:8080/hello` 
 
 ![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/216392f5-f9f6-4fec-8c8e-47382e2e5da2)
 
