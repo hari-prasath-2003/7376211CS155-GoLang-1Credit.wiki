@@ -160,6 +160,8 @@ and run the following command to push the image using the following comnnad `doc
 
 you can check the image in docker hub by loging in [docker hub website](https://hub.docker.com/)
 
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/c4126e39-deb5-4169-ad1c-90611bc80bb3)
+
 
 
 
