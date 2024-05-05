@@ -81,12 +81,42 @@ now the server is started we just need to check that our api is working open the
 
 congrats we have successfully created and tested out server and api endpoint 
 
-![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/53e2d9ad-b2c1-4489-9103-3b4ed19e3868)
+after creating our server we need to containerize our server so you need to create a docker file with the following content
 
-after creating our server we need to containerize our server 
+```Dockerfile
+
+# Create build stage based on buster image
+FROM golang:1.16-buster AS builder
+
+# Create working directory under /app
+WORKDIR /app
+
+# Copy over all go config (go.mod, go.sum etc.)
+COPY go.* ./
+
+# Install any required modules
+RUN go mod download
+# Copy over Go source code
+COPY *.go ./
+
+# Run the Go build and output binary under hello_go_http
+RUN go build -o /hello_go_http
+
+# Make sure to expose the port the HTTP server is using
+EXPOSE 8080
+
+# Run the app binary when we run the container
+ENTRYPOINT ["/hello_go_http"]
+
+```
+
+now we need to build the image file so use the following command `docker build . -t hariprasath252003/7376211cs155`
 
 
-![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/947635b3-c928-463f-b896-3f224904d4ae)
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/83da35c6-33fa-49bb-b5a2-ca1d4a761639)
+
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/f47073d5-a207-465b-89b0-9e3db018cc8b)
+
 
 
 
