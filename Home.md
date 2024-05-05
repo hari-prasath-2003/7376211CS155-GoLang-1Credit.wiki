@@ -79,4 +79,12 @@ now the server is started we just need to check that our api is working open the
 
 ![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/42109f50-efce-4f47-b560-c98833fc3144)
 
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/4b674e90-4040-4673-87cc-289d4f7dc24e)
+
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/53e2d9ad-b2c1-4489-9103-3b4ed19e3868)
+
+![image](https://github.com/hari-prasath-2003/7376211CS155-GoLang-1Credit/assets/111623200/947635b3-c928-463f-b896-3f224904d4ae)
+
+
+
 
